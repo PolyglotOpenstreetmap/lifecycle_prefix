@@ -1,0 +1,12 @@
+/build/
+/bin/
+/dist/
+/javadoc/
+/checkstyle-josm-*.xml
+/test/build/
+/test/config/
+/test/report/
+/.gradle/
+/.idea/
+/target/
+.DS_Store

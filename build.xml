@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project name="lifecycle_prefix" default="dist" basedir=".">
+  <property name="plugin.src.dir" value="src/main/java"/>
+  <property name="plugin.author" value="Polyglot"/>
+  <property name="plugin.class" value="org.openstreetmap.josm.plugins.lifecycleprefix.LifecyclePrefixPlugin"/>
+  <property name="plugin.description" value="Adds, changes and removes lifecycle prefixes such as disused:, abandoned: and demolished: on the tags of the selected objects, and finds misspelled ones."/>
+  <property name="plugin.link" value="https://github.com/PolyglotOpenstreetmap/lifecycle_prefix"/>
+  <property name="plugin.canloadatruntime" value="true"/>
+  <property name="plugin.icon" value="images/lifecycle_prefix.svg"/>
+  <property name="plugin.main.version" value="19044"/>
+  <!-- ** include targets that all plugins have in common ** -->
+  <import file="../build-common.xml"/>
+  <!-- Override the `setup-dist-default` task from build-common.xml -->
+  <target name="setup-dist-default">
+    <copy todir="${plugin.build.dir}" failonerror="no" includeemptydirs="no">
+      <fileset dir="src/main/resources"/>
+    </copy>
+    <copy todir="${plugin.build.dir}">
+      <fileset dir=".">
+        <include name="LICENSE*"/>
+        <include name="*GPL*"/>
+      </fileset>
+    </copy>
+  </target>
+</project>
