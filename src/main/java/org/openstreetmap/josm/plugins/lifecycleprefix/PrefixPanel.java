@@ -137,9 +137,9 @@ class PrefixPanel extends JPanel {
             PrefixChange.Row row = change.rows().get(rowIndex);
             switch (column) {
             case 0: return row.isTicked();
-            case 1: return row.key();
+            case 1: return row.shownKey();
             case 2: return String.join(", ", row.values());
-            case 3: return row.isTicked() ? row.newKey() : "";
+            case 3: return row.isTicked() ? change.shownNewKey(row) : "";
             default:
                 Set<String> lost = change.overwritten(row);
                 return lost.isEmpty() ? "" : tr("{0} is already there: {1}", row.newKey(), String.join(", ", lost));
