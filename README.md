@@ -20,9 +20,13 @@ Select one or more objects and choose *More tools → Change lifecycle prefix…
 
 The validator finds prefixes such as `demolised:building` or `abandonned:railway`, and can correct them.
 
+## Being built
+
+For `building`, `highway`, `landuse` and `railway`, *construction* gives the two tags that JOSM's validator asks for: `railway=tram` becomes `railway=construction` + `construction=tram`. Other tags get the prefix, such as `construction:shop`. The plugin also reads the two tags, so *No prefix* makes it `railway=tram` again. It keeps the prefix if the value is `yes`, or if the object has another `construction` tag already.
+
 ## Not included
 
-`highway=construction` + `construction=residential` is another way of tagging. The plugin does not convert to or from it.
+`highway=proposed` + `proposed=residential` is another way of tagging. The plugin does not convert to or from it.
 
 ## Build
 
