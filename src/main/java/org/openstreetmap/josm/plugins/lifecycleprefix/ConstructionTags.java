@@ -99,7 +99,9 @@ final class ConstructionTags {
     static void put(Map<String, String> tags, String prefixed, String value) {
         Optional<String> key = key(prefixed)
             .filter(k -> !tags.containsKey(k) || CONSTRUCTION.equals(tags.get(k)))
-            .filter(k -> !NO_KIND.contains(value) && value.equals(tags.getOrDefault(CONSTRUCTION, value)));
+            .filter(k -> !NO_KIND.contains(value))
+            // construction=railway only repeats the key, so nothing is lost
+            .filter(k -> List.of(value, k).contains(tags.getOrDefault(CONSTRUCTION, value)));
         if (key.isPresent()) {
             tags.put(key.get(), CONSTRUCTION);
             tags.put(CONSTRUCTION, value);

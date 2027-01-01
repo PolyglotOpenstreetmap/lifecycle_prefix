@@ -154,6 +154,10 @@ class PrefixChangeTest {
         change(LifecyclePrefix.CONSTRUCTION, n).command().executeCommand();
         assertEquals(built, n.getKeys(), "what an older version of the plugin left");
         assertNull(change(LifecyclePrefix.CONSTRUCTION, n).command());
+
+        n.setKeys(Map.of("construction:railway", "tram", "construction", "railway", "gauge", "1435"));
+        change(LifecyclePrefix.CONSTRUCTION, n).command().executeCommand();
+        assertEquals(built, n.getKeys(), "the key instead of what is being built");
     }
 
     @Test
